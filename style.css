@@ -1,0 +1,67 @@
+body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #0d0d2b; /* Dark blue */
+    color: #00f0ff; /* Cyan */
+    text-shadow: 0 0 5px #00f0ff;
+    overflow: hidden; /* Hide scrollbars */
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    width: 320px;
+    color: #00f0ff;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 32px);
+    grid-template-rows: repeat(10, 32px);
+    border: 2px solid #00f0ff;
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #00f0ff;
+    text-align: center;
+    line-height: 30px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #2a2a4a; /* Dark gray */
+    cursor: pointer;
+}
+
+.cell.revealed {
+    background-color: #4a4a6a; /* Lighter gray */
+}
+
+.cell.mine {
+    background-color: red;
+}
+
+.cell.flagged::before {
+    content: '🚩';
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+        opacity: 0;
+    }
+}
